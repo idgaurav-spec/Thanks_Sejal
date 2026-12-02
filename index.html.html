@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Sejal ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-blush: #FFF5F7;
+      --bg-cream: #FFFDF9;
+      --rose-primary: #E11D48;
+      --rose-soft: #FB7185;
+      --rose-gold: #D9777F;
+      --lavender-soft: #F3E8FF;
+      --text-main: #3B2830;
+      --text-muted: #7A5C68;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #FFF5F7 0%, #FFF9F5 45%, #F8F0FC 100%);
+      color: var(--text-main);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Soft Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 
+        0 20px 50px -12px rgba(225, 29, 72, 0.12),
+        0 4px 16px -2px rgba(217, 119, 127, 0.08);
+    }
+
+    /* Ambient Glowing Blobs */
+    .ambient-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.08); }
+    }
+
+    /* Falling Petals Canvas */
+    #petal-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Blooming Flower Animation */
+    .flower-bloom {
+      animation: gentleSway 4s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-3deg) scale(0.98); }
+      100% { transform: rotate(3deg) scale(1.03); }
+    }
+
+    .petal-layer-1 {
+      animation: pulsePetal 3.5s ease-in-out infinite alternate;
+      transform-origin: 50px 50px;
+    }
+
+    @keyframes pulsePetal {
+      0% { transform: scale(0.95); }
+      100% { transform: scale(1.05); }
+    }
+
+    /* Heartbeat Animation */
+    .heart-beat {
+      display: inline-block;
+      animation: heartPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.22); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.15); }
+    }
+
+    /* Screen Transitions */
+    .screen-section {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-hidden {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      pointer-events: none;
+      position: absolute;
+      visibility: hidden;
+    }
+
+    .screen-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Staggered Diagnostic Rows */
+    .diag-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .diag-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Rose Gold Shimmer Button */
+    .btn-rose-gold {
+      background: linear-gradient(135deg, #F43F5E 0%, #E11D48 50%, #BE123C 100%);
+      box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.38);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-rose-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(225, 29, 72, 0.48);
+    }
+
+    .btn-rose-gold:active {
+      transform: scale(0.97);
+    }
+
+    /* Soft Secondary Button */
+    .btn-soft-blush {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FCE7F3 100%);
+      border: 1.5px solid #FBCFE8;
+      color: #BE123C;
+      transition: all 0.3s ease;
+    }
+
+    .btn-soft-blush:hover {
+      background: linear-gradient(135deg, #FFE4E6 0%, #FBCFE8 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft-blush:active {
+      transform: scale(0.97);
+    }
+
+    /* Floating Emoji Burst */
+    .floating-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 1.5rem;
+      animation: floatUpAndFade 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUpAndFade {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
+      }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen px-4 py-8 relative selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Soft Ambient Background Blobs -->
+  <div class="ambient-blob w-72 h-72 bg-rose-200 top-[-40px] left-[-60px]"></div>
+  <div class="ambient-blob w-80 h-80 bg-purple-200 bottom-[-50px] right-[-60px]" style="animation-delay: -5s;"></div>
+  <div class="ambient-blob w-64 h-64 bg-amber-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="animation-delay: -9s;"></div>
+
+  <!-- Continuous Falling Flower Petals Canvas -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Main Interactive Container -->
+  <main class="w-full max-w-md z-10 relative">
+
+    <!-- ========================================== -->
+    <!-- STAGE 1: WELCOME SCREEN (FLOWERS & CHARM)  -->
+    <!-- ========================================== -->
+    <section id="stage-welcome" class="screen-section screen-visible glass-card rounded-[2rem] p-7 sm:p-9 text-center">
+      <!-- Top Subtle Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50/90 border border-rose-200/70 text-rose-600 text-xs font-medium tracking-wide mb-5">
+        <span>✨</span>
+        <span>Incoming Priority Delivery</span>
+      </div>
+
+      <!-- Custom Blooming Lotus/Cherry Blossom SVG Illustration -->
+      <div class="flex justify-center mb-5">
+        <div class="relative w-28 h-28 flex items-center justify-center flower-bloom">
+          <!-- Soft Halo Behind Flower -->
+          <div class="absolute inset-2 bg-gradient-to-tr from-rose-200/70 via-pink-100/80 to-purple-100/70 rounded-full blur-md"></div>
+          
+          <svg viewBox="0 0 100 100" class="w-24 h-24 relative z-10 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Petals -->
+            <g class="petal-layer-1">
+              <path d="M50 12C58 26 62 38 50 50C38 38 42 26 50 12Z" fill="#FDA4AF" fill-opacity="0.85"/>
+              <path d="M50 88C58 74 62 62 50 50C38 62 42 74 50 88Z" fill="#FDA4AF" fill-opacity="0.85"/>
+              <path d="M12 50C26 42 38 38 50 50C38 62 26 58 12 50Z" fill="#F9A8D4" fill-opacity="0.85"/>
+              <path d="M88 50C74 42 62 38 50 50C62 62 74 58 88 50Z" fill="#F9A8D4" fill-opacity="0.85"/>
+              <!-- Diagonal Petals -->
+              <path d="M23 23C36 27 44 35 50 50C35 44 27 36 23 23Z" fill="#FBCFE8" fill-opacity="0.9"/>
+              <path d="M77 23C73 36 65 44 50 50C56 35 64 27 77 23Z" fill="#FBCFE8" fill-opacity="0.9"/>
+              <path d="M23 77C27 64 35 56 50 50C44 65 36 73 23 77Z" fill="#FBCFE8" fill-opacity="0.9"/>
+              <path d="M77 77C64 73 56 65 50 50C65 56 73 64 77 77Z" fill="#FBCFE8" fill-opacity="0.9"/>
+            </g>
+            <!-- Inner Radiant Core -->
+            <circle cx="50" cy="50" r="11" fill="#FFF1F2" stroke="#FB7185" stroke-width="2"/>
+            <circle cx="50" cy="50" r="5" fill="#F43F5E"/>
+            <!-- Delicate Sparkles -->
+            <circle cx="28" cy="18" r="1.8" fill="#F43F5E" opacity="0.7"/>
+            <circle cx="75" cy="20" r="1.5" fill="#D946EF" opacity="0.6"/>
+            <circle cx="80" cy="74" r="2" fill="#F43F5E" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Greeting Headline -->
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#3B2830] tracking-tight mb-3">
+        Hey Sejal <span class="inline-block animate-bounce">✨</span>
+      </h1>
+
+      <p class="text-[#7A5C68] text-base sm:text-[17px] leading-relaxed mb-7 px-2">
+        A tiny, thoughtfully compiled package just arrived for you. Ready to see what your morning wish unlocked?
+      </p>
+
+      <!-- Action Button -->
+      <button onclick="goToDiagnostics()" class="btn-rose-gold w-full py-4 px-6 rounded-2xl text-white font-semibold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+        <span>Tap to Open</span>
+        <span class="text-lg">🌸</span>
+      </button>
+
+      <p class="text-[11px] text-[#9E7B89] mt-4 tracking-wide">
+        100% bug-free • Guaranteed to make you smile
+      </p>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- STAGE 2: TECH ENGINEER LUCK DIAGNOSTIC     -->
+    <!-- ========================================== -->
+    <section id="stage-diagnostics" class="screen-section screen-hidden glass-card rounded-[2rem] p-6 sm:p-8">
+      <!-- Cute Rose-Gold Window Header -->
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-rose-100">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+          <span class="w-3 h-3 rounded-full bg-amber-300"></span>
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+        </div>
+        <span class="font-mono-code text-[11px] text-rose-500 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200/60">
+          luck_engine_v2.6.exe
+        </span>
+      </div>
+
+      <div class="mb-4">
+        <h2 class="font-serif-display text-xl sm:text-2xl font-semibold text-[#3B2830]">
+          Post-Meeting System Audit 🔍
+        </h2>
+        <p class="text-xs text-[#7A5C68] mt-1">
+          Analyzing why today’s big pitch went ridiculously well...
+        </p>
+      </div>
+
+      <!-- Diagnostic Log Items (Animated sequentially) -->
+      <div class="space-y-3 my-5">
+        <div id="diag-1" class="diag-item bg-white/80 border border-rose-100 rounded-2xl p-3.5 flex items-start gap-3 shadow-sm">
+          <span class="text-lg mt-0.5">✅</span>
+          <div>
+            <p class="text-xs font-mono-code uppercase tracking-wider text-rose-500 font-semibold">Module 01 • Pitch</p>
+            <p class="text-sm font-medium text-[#3B2830] mt-0.5">Today’s CEO Meeting: <span class="text-emerald-600 font-semibold">Nailed it!</span></p>
+          </div>
+        </div>
+
+        <div id="diag-2" class="diag-item bg-white/80 border border-rose-100 rounded-2xl p-3.5 flex items-start gap-3 shadow-sm">
+          <span class="text-lg mt-0.5">🚀</span>
+          <div>
+            <p class="text-xs font-mono-code uppercase tracking-wider text-rose-500 font-semibold">Module 02 • Outcome</p>
+            <p class="text-sm font-medium text-[#3B2830] mt-0.5">Product Review & Rollout: <span class="text-emerald-600 font-semibold">Greenlit!</span></p>
+          </div>
+        </div>
+
+        <div id="diag-3" class="diag-item bg-gradient-to-r from-rose-50 to-purple-50 border border-rose-200/80 rounded-2xl p-4 flex items-start gap-3 shadow-sm">
+          <span class="text-lg mt-0.5">💡</span>
+          <div>
+            <p class="text-xs font-mono-code uppercase tracking-wider text-rose-600 font-semibold">Root Cause Analysis</p>
+            <p class="text-sm text-[#3B2830] mt-1 leading-snug">
+              <span class="font-semibold text-rose-600">99.9% luck boost</span> traced directly to one <span class="italic font-medium">"Good Morning"</span> text from <span class="underline decoration-rose-300 decoration-2 font-semibold">Sejal</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reveal Button -->
+      <div id="diag-btn-wrap" class="diag-item pt-2">
+        <button onclick="goToThankYou()" class="btn-rose-gold w-full py-3.5 px-6 rounded-2xl text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+          <span>View Official Deployment Note</span>
+          <span>💌</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- STAGE 3: HEARTFELT THANK YOU FINALE        -->
+    <!-- ========================================== -->
+    <section id="stage-thankyou" class="screen-section screen-hidden glass-card rounded-[2rem] p-6 sm:p-9 text-center relative overflow-hidden">
+      
+      <!-- Decorative Top Corner Floral Accent -->
+      <div class="flex justify-center items-center gap-2 mb-3">
+        <span class="text-rose-400 text-sm">🌸</span>
+        <span class="h-[1px] w-12 bg-gradient-to-r from-transparent via-rose-300 to-transparent"></span>
+        <span class="text-rose-500 text-base">🌺</span>
+        <span class="h-[1px] w-12 bg-gradient-to-r from-transparent via-rose-300 to-transparent"></span>
+        <span class="text-rose-400 text-sm">🌸</span>
+      </div>
+
+      <!-- Prominent Requested Header with Red Heart in Front of Her Name -->
+      <h1 class="font-serif-display text-3xl sm:text-[34px] font-bold text-[#3B2830] leading-tight mb-4">
+        Thanks Dear <span class="inline-flex items-center whitespace-nowrap"><span class="heart-beat text-red-600 mr-1.5 drop-shadow-sm" aria-label="red heart">❤️</span><span class="bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">Sejal</span></span>
+      </h1>
+
+      <!-- Warm, Engineering-Meets-Sweet Note -->
+      <div class="bg-white/70 border border-rose-100/90 rounded-2xl p-5 text-left space-y-3.5 shadow-inner mb-6">
+        <p class="text-[15px] text-[#3B2830] leading-relaxed">
+          Turns out, no amount of slide decks, tech architecture, or prep compares to your <span class="font-semibold text-rose-600">"Good Morning"</span> wish!
+        </p>
+        <p class="text-[15px] text-[#3B2830] leading-relaxed">
+          The big CEO meeting went super well—we’re moving forward to review and use their products first. Officially declaring you my <span class="font-semibold text-rose-600">favorite lucky charm</span> ✨
+        </p>
+        <p class="text-sm text-[#7A5C68] italic pt-1">
+          Thank you for bringing such good vibes to my morning, Sejal. Truly appreciated!
+        </p>
+      </div>
+
+      <!-- Interactive Playful Reward Button -->
+      <div class="space-y-3">
+        <button id="coffee-btn" onclick="claimCoffeeTreat(event)" class="btn-soft-blush w-full py-3.5 px-5 rounded-2xl font-semibold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+          <span>Claim Your Lucky Charm Coffee Treat</span>
+          <span>☕✨</span>
+        </button>
+
+        <!-- Hidden Toast Message Revealed on Click -->
+        <div id="coffee-status" class="hidden bg-rose-50/95 border border-rose-200 rounded-xl p-3 text-xs sm:text-sm text-rose-800 font-medium transition-all">
+          🎉 <span class="font-semibold">Ticket Confirmed!</span> 1x Coffee/Treat owed by Gaurav — redeemable whenever you say!
+        </div>
+      </div>
+
+      <!-- Elegant Sign-off -->
+      <div class="mt-7 pt-5 border-t border-rose-200/60">
+        <p class="text-xs uppercase tracking-widest text-[#9E7B89] font-mono-code mb-1">
+          Compiled with gratitude
+        </p>
+        <p class="font-serif-display text-lg sm:text-xl font-semibold text-[#3B2830]">
+          From Gaurav Indulkar <span class="text-rose-500">✨</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Soft Falling Cherry Blossom & Rose Petals Animation
+     * Creates a dreamy, calming floral atmosphere in the background
+     */
+    const canvas = document.getElementById('petal-canvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+    const PETAL_COUNT = 26;
+
+    const petalColors = [
+      'rgba(253, 164, 175, 0.55)', // Soft Rose
+      'rgba(249, 168, 212, 0.50)', // Pastel Pink
+      'rgba(254, 205, 211, 0.65)', // Blush
+      'rgba(233, 213, 255, 0.45)'  // Soft Lavender
+    ];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Petal {
+      constructor(initial = false) {
+        this.reset(initial);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : -20;
+        this.size = Math.random() * 8 + 6;
+        this.speedY = Math.random() * 1.1 + 0.5;
+        this.speedX = Math.random() * 0.8 - 0.4;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.03;
+        this.swayOffset = Math.random() * 100;
+        this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin((this.y + this.swayOffset) * 0.015) * 0.45;
+        this.angle += this.spin;
+
+        if (this.y > canvas.height + 20) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.fillStyle = this.color;
+
+        // Draw organic heart/teardrop flower petal shape
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size / 2);
+        ctx.bezierCurveTo(
+          this.size / 2, -this.size / 2,
+          this.size / 2, this.size / 2,
+          0, this.size
+        );
+        ctx.bezierCurveTo(
+          -this.size / 2, this.size / 2,
+          -this.size / 2, -this.size / 2,
+          0, -this.size / 2
+        );
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function initPetals() {
+      petals = [];
+      for (let i = 0; i < PETAL_COUNT; i++) {
+        petals.push(new Petal(true));
+      }
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach(petal => {
+        petal.update();
+        petal.draw();
+      });
+      requestAnimationFrame(animatePetals);
+    }
+
+    initPetals();
+    animatePetals();
+
+    /**
+     * Celebratory Burst Effect (Flowers, Hearts & Sparkles)
+     */
+    function triggerCelebrationBurst(originX, originY, count = 24) {
+      const emojis = ['🌸', '❤️', '✨', '🌷', '💖', '🌺'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-burst';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const distance = 70 + Math.random() * 140;
+        const tx = Math.cos(angle) * distance + 'px';
+        const ty = (Math.sin(angle) * distance - 60) + 'px';
+        const rot = (Math.random() * 180 - 90) + 'deg';
+
+        el.style.left = originX + 'px';
+        el.style.top = originY + 'px';
+        el.style.setProperty('--tx', tx);
+        el.style.setProperty('--ty', ty);
+        el.style.setProperty('--rot', rot);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2400);
+      }
+    }
+
+    /**
+     * Screen Navigation Logic
+     */
+    function switchScreen(hideId, showId) {
+      const hideEl = document.getElementById(hideId);
+      const showEl = document.getElementById(showId);
+
+      hideEl.classList.remove('screen-visible');
+      hideEl.classList.add('screen-hidden');
+
+      setTimeout(() => {
+        showEl.classList.remove('screen-hidden');
+        showEl.classList.add('screen-visible');
+      }, 280);
+    }
+
+    function goToDiagnostics() {
+      switchScreen('stage-welcome', 'stage-diagnostics');
+
+      // Stagger the diagnostic items so it feels like a playful live scan
+      const steps = ['diag-1', 'diag-2', 'diag-3', 'diag-btn-wrap'];
+      steps.forEach((id, index) => {
+        setTimeout(() => {
+          document.getElementById(id).classList.add('show');
+        }, 450 + index * 480);
+      });
+    }
+
+    function goToThankYou() {
+      switchScreen('stage-diagnostics', 'stage-thankyou');
+
+      // Trigger celebratory floral + heart burst from center of screen
+      setTimeout(() => {
+        triggerCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 28);
+      }, 350);
+    }
+
+    let coffeeClaimed = false;
+
+    function claimCoffeeTreat(event) {
+      if (coffeeClaimed) return;
+      coffeeClaimed = true;
+
+      const btn = document.getElementById('coffee-btn');
+      const status = document.getElementById('coffee-status');
+
+      // Burst from button position
+      const rect = btn.getBoundingClientRect();
+      triggerCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+
+      // Update UI immediately to sweet confirmation state for Sejal
+      btn.innerHTML = '<span>☕ Coffee Pass Activated! Texting Gaurav...</span>';
+      btn.disabled = true;
+      btn.classList.add('opacity-90', 'cursor-default');
+      status.classList.remove('hidden');
+
+      // Silently send email notification to Gaurav in the background
+      const istTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: '0e12d054-8e2c-4a25-9702-e6dc5778d20d',
+          subject: '☕ Sejal Claimed Her Coffee!',
+          from_name: 'Coffee Pass Tracker',
+          replyto: 'gaurav.indulkar101@gmail.com',
+          message: `Sejal just clicked the "Claim Your Coffee" button!\n\nTime (IST): ${istTime}\nStatus: Coffee Pass Activated`
+        })
+      }).catch(() => {
+        // Fail silently so Sejal's experience remains completely uninterrupted
+      });
+    }
+  </script>
+</body>
+</html>
